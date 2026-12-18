@@ -9,14 +9,17 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache --virtual .build-dependencies \
-        gcc=15.2.0-r5 \
-        linux-pam-dev=1.7.1-r2 \
+        gcc=15.2.0-r9 \
+        linux-pam-dev=1.7.3-r0 \
         make=4.4.1-r4 \
-        musl-dev=1.2.6-r3 \
+        musl-dev=1.2.6-r7 \
     \
     && cd /tmp \
-    && curl -sSL https://github.com/tiwe-de/libpam-pwdfile/archive/v1.0.tar.gz \
-        | tar xz --strip 1 \
+    && curl -fsSL -o libpam-pwdfile.tar.gz \
+        https://deb.debian.org/debian/pool/main/libp/libpam-pwdfile/libpam-pwdfile_1.0.orig.tar.gz \
+    && echo "5b8db1397cff9cadfd1bb96f53c134b787ab0e6a0fbedb71040541d340313ba2  libpam-pwdfile.tar.gz" \
+        | sha256sum -c - \
+    && tar xzf libpam-pwdfile.tar.gz --strip-components 1 \
     && make \
     && PAM_LIB_DIR=/usr/lib/security make install \
     && cd - \
