@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.1
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -12,7 +12,7 @@ RUN \
         gcc=15.2.0-r9 \
         linux-pam-dev=1.7.3-r0 \
         make=4.4.1-r4 \
-        musl-dev=1.2.6-r7 \
+        musl-dev=1.2.6-r9 \
     \
     && cd /tmp \
     && curl -fsSL -o libpam-pwdfile.tar.gz \
